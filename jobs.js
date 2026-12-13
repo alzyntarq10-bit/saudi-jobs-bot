@@ -19,23 +19,28 @@ function formatJob(job) {
     ? `📍 الموقع: ${job.city}\n`
     : "";
 
+  const app = "https://t.me/SaudiJobsSA_bot?startapp";
+
   const isNews =
     url.includes("news.google.com") ||
     job.type?.includes("خبر توظيف");
 
-  const linkLabel = isNews
-    ? "🔗 رابط الخبر والتفاصيل:"
-    : "🔗 رابط الإعلان:";
+  return `🇸🇦 فرصة وظيفية جديدة
 
-  return `🇸🇦 إعلان توظيف في السعودية
+📌 ${title}
 
-📌 العنوان: ${title}
-${source ? `📰 المصدر الإخباري: ${source}\n` : ""}${city}
-${isNews ? "⚠️ هذا خبر توظيف، وليس رابط تقديم مباشرًا.\nتحقق من جهة التوظيف والشروط قبل التقديم.\n" : ""}
-${linkLabel}
+${source ? `📰 المصدر: ${source}\n` : ""}${city}
+${isNews ? "⚠️ خبر توظيف، تحقق من الشروط قبل التقديم.\n" : ""}
+📲 تصفح الوظائف عبر تطبيق وظائف السعودية:
+${app}
+
+🔗 رابط تفاصيل هذه الوظيفة:
 ${url}
 
-#وظائف_السعودية`;
+📢 شارك الوظائف مع أصدقائك.
+
+#وظائف_السعودية
+#توظيف`;
 }
 
 module.exports = { formatJob };
